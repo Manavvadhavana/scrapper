@@ -1,0 +1,66 @@
+{
+  "exported_at": "2026-08-05T18:42:57.207Z",
+  "groups": [
+    {
+      "primaryLead": {
+        "business_name": "Supercare Dental and Cosmetics",
+        "category": "Dental Clinics",
+        "location": "Australia",
+        "address": "Penrith, NSW",
+        "lead_source": "dentist.com.au",
+        "source_platform": "dentist.com.au",
+        "source_url": "https://www.dentist.com.au/dentist/",
+        "listing_url": "https://www.dentist.com.au/dentist-detail/nsw/penrith/supercare-dental-and-cosmetics---penrith/A24019783",
+        "google_maps_present": true,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Supercare%20Dental%20and%20Cosmetics%20Australia",
+        "has_website": false,
+        "website_url": null,
+        "phone": "(02) 4713 1818",
+        "email": null,
+        "email_discovery_type": "UNAVAILABLE",
+        "social_presence": {},
+        "google_maps_rating": null,
+        "reviews_count": null,
+        "confidence_score": 1,
+        "verification_status": "VERIFIED",
+        "validation_flags": "[\"NAME_VALID\",\"ADDRESS_VALID\",\"PHONE_VALID\"]",
+        "rejection_reasons": "[]",
+        "lead_priority": "HIGH — NO WEBSITE",
+        "opportunity_note": "Listed on dentist.com.au with no business website. High-value web-services lead."
+      },
+      "secondaryDuplicates": [
+        {
+          "business_name": "SmileLoft Penrith",
+          "category": "Dental Clinics",
+          "location": "Australia",
+          "address": "Penrith, NSW",
+          "lead_source": "dentist.com.au",
+          "source_platform": "dentist.com.au",
+          "source_url": "https://www.dentist.com.au/dentist/",
+          "listing_url": "https://www.dentist.com.au/dentist-detail/nsw/penrith/smileloft-penrith/A25019892",
+          "google_maps_present": true,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=SmileLoft%20Penrith%20Australia",
+          "has_website": false,
+          "website_url": null,
+          "phone": "(02) 4713 1818",
+          "email": null,
+          "email_discovery_type": "UNAVAILABLE",
+          "social_presence": {},
+          "google_maps_rating": null,
+          "reviews_count": null,
+          "confidence_score": 1,
+          "verification_status": "VERIFIED",
+          "validation_flags": "[\"NAME_VALID\",\"ADDRESS_VALID\",\"PHONE_VALID\"]",
+          "rejection_reasons": "[]",
+          "lead_priority": "HIGH — NO WEBSITE",
+          "opportunity_note": "Listed on dentist.com.au with no business website. High-value web-services lead.",
+          "_duplicate_reason": "Identical phone number"
+        }
+      ],
+      "totalCount": 2,
+      "matchSignals": [
+        "Identical phone number"
+      ]
+    }
+  ]
+}

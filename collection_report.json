@@ -1,0 +1,346 @@
+{
+  "run": {
+    "id": "1786026484821",
+    "started_at": "2026-08-06T14:28:04.797Z",
+    "finished_at": "2026-08-06T14:28:04.821Z",
+    "duration_seconds": 0.024
+  },
+  "request": {
+    "category": "Dental Clinics",
+    "location": "Sydney, NSW",
+    "max": 1000
+  },
+  "config": {
+    "discovery_multiplier": 2,
+    "synthetic_generation_enabled": false,
+    "fetcher_mode": "auto",
+    "scoring": {
+      "components": {
+        "identity": 25,
+        "category": 20,
+        "geography": 15,
+        "contact": 15,
+        "agreement": 15,
+        "activity": 10
+      },
+      "bands": {
+        "verified": {
+          "min": 80,
+          "status": "VERIFIED"
+        },
+        "accepted": {
+          "min": 60,
+          "status": "ACCEPTED"
+        },
+        "review": {
+          "min": 45,
+          "status": "NEEDS_REVIEW"
+        },
+        "reject": {
+          "min": 0,
+          "status": "REJECTED"
+        }
+      },
+      "singleSourceCap": 70,
+      "singleSourceStrongCap": 75,
+      "activityRequiresWebsite": true
+    }
+  },
+  "exploration": {
+    "requested": 1000,
+    "rawDiscovered": 50,
+    "uniqueCandidates": 50,
+    "regionsExplored": [
+      "Central Coast, NSW",
+      "Gosford, NSW",
+      "Newcastle, NSW",
+      "Sydney, NSW",
+      "Wollongong, NSW"
+    ],
+    "queriesExecuted": [
+      "Dental clinic",
+      "Dentist",
+      "Dental practice"
+    ],
+    "stateDistribution": {
+      "NSW": 20
+    },
+    "cityDistribution": {
+      "Sydney": 4,
+      "Newcastle": 4,
+      "Wollongong": 4,
+      "Central Coast": 4,
+      "Gosford": 4
+    },
+    "sourceResultCounts": {
+      "Yellowpages AU": 50
+    },
+    "sourcesAttempted": [
+      "Yellowpages AU"
+    ],
+    "sourcesSuccessful": [
+      "Yellowpages AU"
+    ],
+    "failedSources": [],
+    "rateLimits": [],
+    "cells": [
+      {
+        "source": "Yellowpages AU",
+        "region": "Sydney, NSW",
+        "query": "Dental clinic",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.800Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Sydney, NSW",
+        "query": "Dental clinic",
+        "page": 2,
+        "count": 20,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.801Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Sydney, NSW",
+        "query": "Dentist",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.801Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Sydney, NSW",
+        "query": "Dental practice",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.802Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Newcastle, NSW",
+        "query": "Dental clinic",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.802Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Newcastle, NSW",
+        "query": "Dental clinic",
+        "page": 2,
+        "count": 20,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.803Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Newcastle, NSW",
+        "query": "Dentist",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.803Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Newcastle, NSW",
+        "query": "Dental practice",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.804Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Wollongong, NSW",
+        "query": "Dental clinic",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.805Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Wollongong, NSW",
+        "query": "Dental clinic",
+        "page": 2,
+        "count": 20,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.805Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Wollongong, NSW",
+        "query": "Dentist",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.805Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Wollongong, NSW",
+        "query": "Dental practice",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.806Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Central Coast, NSW",
+        "query": "Dental clinic",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.806Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Central Coast, NSW",
+        "query": "Dental clinic",
+        "page": 2,
+        "count": 20,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.806Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Central Coast, NSW",
+        "query": "Dentist",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.807Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Central Coast, NSW",
+        "query": "Dental practice",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.807Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Gosford, NSW",
+        "query": "Dental clinic",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.808Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Gosford, NSW",
+        "query": "Dental clinic",
+        "page": 2,
+        "count": 20,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.808Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Gosford, NSW",
+        "query": "Dentist",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.809Z"
+      },
+      {
+        "source": "Yellowpages AU",
+        "region": "Gosford, NSW",
+        "query": "Dental practice",
+        "page": 1,
+        "count": 30,
+        "error": null,
+        "rateLimited": false,
+        "fetchedAt": "2026-08-06T14:28:04.809Z"
+      }
+    ],
+    "totalFetches": 20,
+    "stopReason": "repeated cells yielded no new candidates",
+    "stopReasonCode": "NO_NEW_CANDIDATES",
+    "countryWide": false
+  },
+  "discovery": {
+    "raw_candidates": 50,
+    "sources": {
+      "Yellowpages AU": 50
+    }
+  },
+  "enrichment": {
+    "enriched": 50,
+    "profile_ok": 0,
+    "profile_error": 0,
+    "website_status": {
+      "WEBSITE_INACTIVE_OR_BROKEN": 25,
+      "CONFIRMED_WEBSITE": 25
+    }
+  },
+  "dedup": {
+    "before": 50,
+    "after": 50,
+    "duplicates_removed": 0,
+    "duplicate_groups": 0,
+    "branch_groups": 0
+  },
+  "scoring": {
+    "stats": {
+      "min": 43,
+      "max": 69,
+      "avg": 56,
+      "count": 50
+    },
+    "bands": {
+      "REJECTED": 25,
+      "ACCEPTED": 25
+    }
+  },
+  "tiers": {
+    "clean": 25,
+    "review": 0,
+    "rejected": 25
+  },
+  "sources": {
+    "Yellowpages AU": 50
+  },
+  "states": {},
+  "anomalies": {
+    "suspicious": false,
+    "anomalies": []
+  },
+  "outputs": {
+    "cleanCsv": "obscura_leads_clean.csv",
+    "reviewCsv": "obscura_leads_review.csv",
+    "rejectedCsv": "obscura_leads_rejected.csv",
+    "reportJson": "collection_report.json"
+  }
+}

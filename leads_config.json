@@ -1,0 +1,19 @@
+{
+  "search_query": {
+    "business_category": "Dental Clinics",
+    "location": "Australia"
+  },
+  "scraping": {
+    "max_leads": 200,
+    "check_website_details": true,
+    "check_social_presence": true,
+    "timeout_seconds": 30,
+    "stealth_mode": false
+  },
+  "output": {
+    "save_json": true,
+    "save_csv": true,
+    "json_filename": "obscura_leads_clean.json",
+    "csv_filename": "obscura_leads_clean.csv"
+  }
+}

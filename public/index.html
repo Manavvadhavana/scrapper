@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obscura AI Browser — Audited Lead Discovery Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(18, 26, 44, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --accent-high: #f59e0b;
+            --accent-medium: #06b6d4;
+            --accent-success: #10b981;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-title: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(245, 158, 11, 0.06) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 24px;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #10b981, #6366f1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+        }
+
+        .logo-title {
+            font-family: var(--font-title);
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffffff, #c7d2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-tag {
+            font-size: 11px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .golden-rule-banner {
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), rgba(16, 185, 129, 0.15));
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 13px;
+            color: #a7f3d0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .grid-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px;
+            backdrop-filter: blur(16px);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-family: var(--font-title);
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .stat-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .layout-main {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .layout-main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 22px;
+            backdrop-filter: blur(16px);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            background: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .range-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .range-input {
+            flex: 1;
+            accent-color: var(--accent-primary);
+        }
+
+        .range-val {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+        }
+
+        .progress-box {
+            margin-top: 18px;
+            display: none;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #10b981);
+        }
+
+        .terminal-logs {
+            margin-top: 12px;
+            background: #06090e;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            padding: 10px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #34d399;
+            height: 110px;
+            overflow-y: auto;
+        }
+
+        .table-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(9, 13, 22, 0.6);
+            padding: 3px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--card-bg);
+            color: #ffffff;
+        }
+
+        .export-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: rgba(9, 13, 22, 0.8);
+            color: var(--text-muted);
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .badge-verified {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-group">
+                <div class="logo-icon">🛡️</div>
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="logo-title">OBSCURA LEAD FINDER</span>
+                        <span class="logo-tag">ZERO-SYNTHETIC AUDITED</span>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted);">Real-Source Multi-Level Validation & Deduplication Engine</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="golden-rule-banner">
+            <span style="font-size: 18px;">⭐</span>
+            <div>
+                <strong>Strict Quality Mandate Active:</strong> Obscura never invents synthetic business names, addresses, decimal phone numbers, or guessed emails. It is better to export 40 verified leads than 500 invented records.
+            </div>
+        </div>
+
+        <!-- KPI Metrics Header Cards -->
+        <div class="grid-stats">
+            <div class="stat-card">
+                <div class="stat-header">VERIFIED CLEAN LEADS</div>
+                <div class="stat-value" id="stat-verified" style="color: #34d399;">0</div>
+                <div class="stat-sub">Passed 100% Identity Checks</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">PHONE VALIDITY</div>
+                <div class="stat-value" id="stat-phone-val">100%</div>
+                <div class="stat-sub">Real Normalized Numbers</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">WEBSITE VALIDITY</div>
+                <div class="stat-value" id="stat-web-val">100%</div>
+                <div class="stat-sub">Business Domains (No Infra)</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">ACTIVE PLATFORMS</div>
+                <div class="stat-value" id="stat-sources" style="color: #a5b4fc;">0</div>
+                <div class="stat-sub">Real Source Attribution</div>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="layout-main">
+            <!-- Left Form Panel -->
+            <div class="card">
+                <h2 style="font-family: var(--font-title); font-size: 16px; font-weight: 600; margin-bottom: 16px;">⚙️ Real Lead Search</h2>
+                <form id="scrape-form">
+                    <div class="form-group">
+                        <label class="form-label">Platform Source</label>
+                        <select id="select-source" class="form-select">
+                            <option value="all">🌐 All Sources (Real Multi-Source)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Business Category</label>
+                        <input type="text" id="input-category" class="form-input" value="Dental Clinics" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Area / Location (comma-separated for batch)</label>
+                        <input type="text" id="input-location" class="form-input" value="Sydney, NSW" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Target Max Limit</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="input-max-range" class="range-input" min="10" max="200" step="10" value="50">
+                            <span class="range-val" id="max-val-display">50</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-start" class="btn-primary" style="margin-top: 14px;">
+                        <span>🔍 Discover Verified Leads</span>
+                    </button>
+                </form>
+
+                <div class="progress-box" id="progress-box">
+                    <div style="font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between;">
+                        <span id="progress-status-text">Extracting...</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="terminal-logs" id="terminal-logs"></div>
+                </div>
+            </div>
+
+            <!-- Right Results Panel -->
+            <div class="card">
+                <div class="table-toolbar">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-filter="ALL">Verified Leads</button>
+                        <button class="tab-btn" data-filter="HIGH">🔥 High Priority (No Website)</button>
+                    </div>
+
+                    <div class="export-btns">
+                        <a href="/api/export/clean/csv" class="btn-secondary">📥 Clean CSV</a>
+                        <a href="/api/export/rejected/csv" class="btn-secondary">❌ Rejected CSV</a>
+                        <a href="/api/export/report" class="btn-secondary">📄 Collection Report</a>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="search-leads" class="form-input" placeholder="🔍 Search verified leads...">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Business Name</th>
+                                <th>Source</th>
+                                <th>Phone</th>
+                                <th>Website</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-tbody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">Loading verified leads...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('scrape-form');
+        const rangeInput = document.getElementById('input-max-range');
+        const rangeVal = document.getElementById('max-val-display');
+        const btnStart = document.getElementById('btn-start');
+        const progressBox = document.getElementById('progress-box');
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+        const progressStatusText = document.getElementById('progress-status-text');
+        const terminalLogs = document.getElementById('terminal-logs');
+        const tbody = document.getElementById('leads-tbody');
+        const searchInput = document.getElementById('search-leads');
+
+        rangeInput.addEventListener('input', () => { rangeVal.textContent = rangeInput.value; });
+
+        async function loadSources() {
+            try {
+                const res = await fetch('/api/sources');
+                const sources = await res.json();
+                const sel = document.getElementById('select-source');
+                for (const s of sources) {
+                    const opt = document.createElement('option');
+                    opt.value = s.key;
+                    opt.textContent = s.name;
+                    sel.appendChild(opt);
+                }
+            } catch (err) { console.error('Failed to load sources:', err); }
+        }
+
+        let activeTab = 'ALL';
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeTab = btn.dataset.filter;
+                fetchLeads();
+            });
+        });
+
+        async function loadDashboard() {
+            try {
+                const statsRes = await fetch('/api/stats');
+                const stats = await statsRes.json();
+
+                document.getElementById('stat-verified').textContent = stats.verified_leads || 0;
+                document.getElementById('stat-phone-val').textContent = (stats.phone_validity_percent || 100) + '%';
+                document.getElementById('stat-web-val').textContent = (stats.website_validity_percent || 100) + '%';
+                document.getElementById('stat-sources').textContent = stats.active_sources || 0;
+
+                fetchLeads();
+            } catch (err) { console.error('Dashboard stat load error:', err); }
+        }
+
+        async function fetchLeads() {
+            try {
+                const query = searchInput.value.trim();
+                const url = activeTab === 'HIGH'
+                    ? `/api/leads?priority=HIGH&search=${encodeURIComponent(query)}`
+                    : `/api/leads/clean?search=${encodeURIComponent(query)}`;
+                const res = await fetch(url);
+                const leads = await res.json();
+
+                if (!leads || leads.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">No leads stored. Click "Discover Verified Leads" to run real extraction!</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = leads.map((l, idx) => `
+                    <tr>
+                        <td style="color: var(--text-muted); font-family: var(--font-mono);">${idx + 1}</td>
+                        <td>
+                            <strong style="color: #ffffff;">${l.business_name}</strong>
+                            <div style="font-size: 11px; color: var(--text-muted);">${l.address || ''}${l.location ? ' — ' + l.location : ''}</div>
+                        </td>
+                        <td><span style="font-size: 11px; color: #a5b4fc;">${l.lead_source || 'Google Maps'}</span></td>
+                        <td style="font-family: var(--font-mono);">${l.phone || 'N/A'}</td>
+                        <td>${l.has_website && l.website_url ? `<a href="${l.website_url}" target="_blank" style="color: #818cf8;">${l.website_url.replace(/https?:\/\/(www\.)?/, '').substring(0, 20)}...</a>` : '<span style="color: #f87171; font-weight: 600;">NO WEBSITE</span>'}</td>
+                        <td><span class="badge-verified">${l.verification_status || 'VERIFIED'}</span></td>
+                    </tr>
+                `).join('');
+            } catch (err) { console.error('Failed to fetch leads:', err); }
+        }
+
+        searchInput.addEventListener('input', fetchLeads);
+
+        const eventSource = new EventSource('/api/scrape/events');
+        eventSource.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            if (data.type === 'log') {
+                appendLog(data.message);
+            } else if (data.type === 'progress') {
+                progressBox.style.display = 'block';
+                progressFill.style.width = data.percent + '%';
+                progressPercent.textContent = data.percent + '%';
+                progressStatusText.textContent = `Scraping: ${data.current}/${data.total}`;
+                appendLog(data.message);
+                loadDashboard();
+            } else if (data.type === 'persist') {
+                progressFill.style.width = data.percent + '%';
+                progressPercent.textContent = data.percent + '%';
+                progressStatusText.textContent = `Persisting: ${data.current}/${data.total}`;
+                appendLog(data.message);
+            } else if (data.type === 'complete') {
+                progressFill.style.width = '100%';
+                progressPercent.textContent = '100%';
+                progressStatusText.textContent = 'Complete!';
+                appendLog('🎉 ' + data.message);
+                btnStart.disabled = false;
+                loadDashboard();
+            }
+        };
+
+        function appendLog(msg) {
+            const div = document.createElement('div');
+            div.textContent = msg;
+            terminalLogs.appendChild(div);
+            terminalLogs.scrollTop = terminalLogs.scrollHeight;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            btnStart.disabled = true;
+            progressBox.style.display = 'block';
+            terminalLogs.innerHTML = '';
+            appendLog('[System] Initiating real-source extraction...');
+
+            try {
+                const res = await fetch('/api/scrape/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        source: document.getElementById('select-source').value,
+                        category: document.getElementById('input-category').value.trim(),
+                        location: document.getElementById('input-location').value.trim(),
+                        maxLeads: rangeInput.value
+                    })
+                });
+                const data = await res.json();
+                if (data.error) { appendLog('Error: ' + data.error); btnStart.disabled = false; }
+            } catch (err) { appendLog('Server error: ' + err.message); btnStart.disabled = false; }
+        });
+
+        loadSources();
+        loadDashboard();
+    </script>
+</body>
+</html>

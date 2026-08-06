@@ -1,0 +1,106 @@
+{
+  "report_id": "1786026484821",
+  "generated_at": "2026-08-06T14:28:04.823Z",
+  "sample": [
+    {
+      "business_name": "Sydney Dental 2",
+      "tier": "clean",
+      "reason": "CONFIRMED_WEBSITE ACCEPTED",
+      "score": 69,
+      "website_status": "CONFIRMED_WEBSITE",
+      "phone": "(02) 9000 1002",
+      "address": "2 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-2.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 6",
+      "tier": "clean",
+      "reason": "CONFIRMED_WEBSITE ACCEPTED",
+      "score": 69,
+      "website_status": "CONFIRMED_WEBSITE",
+      "phone": "(02) 9000 1006",
+      "address": "6 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-6.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 10",
+      "tier": "clean",
+      "reason": "CONFIRMED_WEBSITE ACCEPTED",
+      "score": 69,
+      "website_status": "CONFIRMED_WEBSITE",
+      "phone": "(02) 9000 1010",
+      "address": "10 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-10.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 14",
+      "tier": "clean",
+      "reason": "CONFIRMED_WEBSITE ACCEPTED",
+      "score": 69,
+      "website_status": "CONFIRMED_WEBSITE",
+      "phone": "(02) 9000 1014",
+      "address": "14 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-14.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 18",
+      "tier": "clean",
+      "reason": "CONFIRMED_WEBSITE ACCEPTED",
+      "score": 69,
+      "website_status": "CONFIRMED_WEBSITE",
+      "phone": "(02) 9000 1018",
+      "address": "18 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-18.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 1",
+      "tier": "rejected",
+      "reason": "Score 43 below review threshold",
+      "score": 43,
+      "website_status": "WEBSITE_INACTIVE_OR_BROKEN",
+      "phone": "(02) 9000 1001",
+      "address": "1 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-1.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 5",
+      "tier": "rejected",
+      "reason": "Score 43 below review threshold",
+      "score": 43,
+      "website_status": "WEBSITE_INACTIVE_OR_BROKEN",
+      "phone": "(02) 9000 1005",
+      "address": "5 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-5.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 9",
+      "tier": "rejected",
+      "reason": "Score 43 below review threshold",
+      "score": 43,
+      "website_status": "WEBSITE_INACTIVE_OR_BROKEN",
+      "phone": "(02) 9000 1009",
+      "address": "9 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-9.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 13",
+      "tier": "rejected",
+      "reason": "Score 43 below review threshold",
+      "score": 43,
+      "website_status": "WEBSITE_INACTIVE_OR_BROKEN",
+      "phone": "(02) 9000 1013",
+      "address": "13 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-13.com.au/"
+    },
+    {
+      "business_name": "Sydney Dental 17",
+      "tier": "rejected",
+      "reason": "Score 43 below review threshold",
+      "score": 43,
+      "website_status": "WEBSITE_INACTIVE_OR_BROKEN",
+      "phone": "(02) 9000 1017",
+      "address": "17 Fake Street, Sydney, NSW 2000",
+      "website_url": "https://www.sydney-dental-17.com.au/"
+    }
+  ]
+}
